@@ -25,8 +25,14 @@ tracking registration or webhook changes are exposed.
 3. Configuration is `{}` or `{ "timeoutMs": 15000 }`. Account IDs, hosts and
    credential overrides are intentionally rejected. Managed-account impersonation
    via `SHIPPO-ACCOUNT-ID` is not supported; use a key for the intended account.
-4. Call `testConnection({})`. This makes GET `/transactions/?results=1` and proves
-   transaction read access only. Shippo's documented API does not offer a suitable
+4. In an OrgSDK action, run the connection check.
+
+   ```ts
+   // Check that the connected key can read Shippo transactions.
+   return await shippo.testConnection({});
+   ```
+
+   Shippo's documented API does not offer a suitable
    general current-user identity read here; `identityVerified` is false.
 
 Shippo documents account API keys, not a granular read-only key scope for these
@@ -126,10 +132,15 @@ changes remain human decisions; these tools do not perform those writes.
 Run inside this independent repository:
 
 ```sh
+# Install the versions this plugin was tested with.
 bun install --frozen-lockfile
+
+# Check the code and run the tests.
 bun run check
 bun run typecheck
 bun run test
+
+# Check and build the plugin package.
 bun run validate
 bun run package
 bun run version-guard
@@ -139,6 +150,7 @@ bun run version-guard
 needs an executable ESM artifact produced by its own packager:
 
 ```sh
+# Replace the platform path below with the location of your OrgSDK checkout.
 bun --no-env-file /absolute/path/to/orgsdk-platform/runtime/src/cli.ts package-plugin \
   --directory "$PWD" --output "$PWD/release" --license "$PWD/LICENSE"
 ```

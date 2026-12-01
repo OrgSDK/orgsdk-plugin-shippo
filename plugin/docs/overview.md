@@ -14,8 +14,14 @@ tracking registration or webhook changes are exposed.
 3. Configuration is `{}` or `{ "timeoutMs": 15000 }`. Account IDs, hosts and
    credential overrides are intentionally rejected. Managed-account impersonation
    via `SHIPPO-ACCOUNT-ID` is not supported; use a key for the intended account.
-4. Call `testConnection({})`. This makes GET `/transactions/?results=1` and proves
-   transaction read access only. Shippo's documented API does not offer a suitable
+4. In an OrgSDK action, run the connection check.
+
+   ```ts
+   // Check that the connected key can read Shippo transactions.
+   return await shippo.testConnection({});
+   ```
+
+   Shippo's documented API does not offer a suitable
    general current-user identity read here; `identityVerified` is false.
 
 Shippo documents account API keys, not a granular read-only key scope for these

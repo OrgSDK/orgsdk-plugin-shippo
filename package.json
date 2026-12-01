@@ -1,6 +1,6 @@
 {
 	"name": "@orgsdk/plugin-shippo",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "Read-only Shippo evidence for ecommerce exceptions.",
 	"type": "module",
 	"private": true,
